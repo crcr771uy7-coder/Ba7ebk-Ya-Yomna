@@ -1,0 +1,6 @@
+{
+  "name": "حكاية أحمد ويُمنى — حموكشتي × يُنوشتي",
+  "description": "تجربة رقمية رومانسية تفاعلية توثق حكاية أحمد ويُمنى، ذكرياتهما ورسائلهما ومفاجآتهما.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

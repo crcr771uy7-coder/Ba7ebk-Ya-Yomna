@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>حكاية أحمد ويُمنى — حموكشتي × يُنوشتي</title>
+    <meta
+      name="description"
+      content="تجربة رقمية رومانسية تفاعلية توثق حكاية أحمد ويُمنى — حموكشتي × يُنوشتي، الذكريات والرسائل والمفاجآت."
+    />
+    <meta name="theme-color" content="#10090D" id="metaThemeColor" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="حكاية أحمد ويُمنى — حموكشتي × يُنوشتي" />
+    <meta
+      property="og:description"
+      content="في حكايات بتبدأ بالصدفة، وتفضل تكبر بكل تفصيلة حلوة... ودي حكايتنا."
+    />
+    <meta
+      property="og:image"
+      content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 630'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310090D'/%3E%3Cstop offset='55%25' stop-color='%234A1028'/%3E%3Cstop offset='100%25' stop-color='%2310090D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='630' fill='url(%23g)'/%3E%3Crect x='48' y='48' width='1104' height='534' rx='28' fill='none' stroke='%23D7B477' stroke-opacity='0.45' stroke-width='2'/%3E%3Cpath d='M600 220 C580 185 530 185 530 230 C530 275 600 315 600 315 C600 315 670 275 670 230 C670 185 620 185 600 220 Z' fill='%23A52A52' stroke='%23D7B477' stroke-width='3'/%3E%3Ctext x='600' y='400' text-anchor='middle' fill='%23F7E9E4' font-size='52' font-family='serif'%3E%D8%A3%D8%AD%D9%85%D8%AF %26 %D9%8A%D9%8F%D9%85%D9%86%D9%89%3C/text%3E%3Ctext x='600' y='465' text-anchor='middle' fill='%23D7B477' font-size='28' font-family='sans-serif'%3E%D8%AD%D9%85%D9%88%D9%83%D8%B4%D8%AA%D9%8A %C3%97 %D9%8A%D9%8F%D9%86%D9%88%D8%B4%D8%AA%D9%8A%3C/text%3E%3C/svg%3E"
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="حكاية أحمد ويُمنى — حموكشتي × يُنوشتي" />
+    <meta
+      name="twitter:description"
+      content="تجربة رقمية رومانسية تفاعلية توثق حكاية أحمد ويُمنى، ذكرياتهما ورسائلهما ومفاجآتهما."
+    />
+
+    <!-- Inline SVG Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310090D'/%3E%3Cpath d='M32 50 C32 50 12 36.8 12 23.5 C12 16.6 17.5 12 23.5 12 C27.4 12 30.6 14.2 32 17.2 C33.4 14.2 36.6 12 40.5 12 C46.5 12 52 16.6 52 23.5 C52 36.8 32 50 32 50 Z' fill='%23A52A52' stroke='%23D7B477' stroke-width='2'/%3E%3C/svg%3E"
+    />
+
+    <!-- Optional Google Fonts with graceful local fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">تخطي إلى المحتوى الرئيسي</a>
+
+    <!-- Reading Progress Bar -->
+    <div
+      id="readingProgress"
+      class="reading-progress"
+      role="progressbar"
+      aria-label="تقدم القراءة في الصفحة"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    ></div>
+
+    <!-- Loading Screen (auto-hides within 1s max) -->
+    <div id="loadingScreen" class="loading-screen" aria-hidden="true">
+      <div class="loading-inner">
+        <svg class="loading-heart" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
+          <path
+            d="M32 52 C32 52 10 37.5 10 23.5 C10 16 15.8 11 22.5 11 C26.8 11 30.3 13.4 32 16.8 C33.7 13.4 37.2 11 41.5 11 C48.2 11 54 16 54 23.5 C54 37.5 32 52 32 52 Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+          />
+        </svg>
+        <p class="loading-title">حكاية أحمد ويُمنى</p>
+      </div>
+    </div>
+
+    <!-- Cinematic Opening Experience -->
+    <div
+      id="introOverlay"
+      class="intro-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="introTypedNames"
+      hidden
+    >
+      <div id="introStars" class="intro-stars" aria-hidden="true"></div>
+      <div id="introHearts" class="intro-hearts" aria-hidden="true"></div>
+
+      <div class="intro-content">
+        <button
+          type="button"
+          id="skipIntroBtn"
+          class="intro-skip-btn"
+          aria-label="تخطي المقدمة والدخول مباشرة للموقع"
+        >
+          تخطي البداية
+        </button>
+
+        <p class="intro-kicker">حموكشتي × يُنوشتي</p>
+        <h2 id="introTypedNames" class="intro-names" aria-live="polite">أحمد &amp; يُمنى</h2>
+        <p class="intro-quote">
+          «في حكايات بتبدأ بالصدفة، وتفضل تكبر بكل تفصيلة حلوة... ودي حكايتنا»
+        </p>
+
+        <div class="intro-envelope-stage">
+          <button
+            type="button"
+            id="introEnvelopeBtn"
+            class="intro-envelope-btn"
+            aria-expanded="false"
+            aria-controls="introWelcomeCard"
+            aria-label="افتحي الظرف لقراءة رسالة الترحيب"
+          >
+            <span class="envelope-body" aria-hidden="true">
+              <span class="envelope-flap"></span>
+              <span class="envelope-pocket"></span>
+              <span class="wax-seal">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                  <path
+                    d="M12 21s-7-4.6-9.3-8.6C1 9.5 2.4 5.5 6.2 4.6c2.2-.5 4.4.4 5.8 2.1 1.4-1.7 3.6-2.6 5.8-2.1 3.8.9 5.2 4.9 3.5 7.8C19 16.4 12 21 12 21z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </span>
+            </span>
+            <span class="envelope-hint">اضغطي على الظرف لفتحه</span>
+          </button>
+
+          <div id="introWelcomeCard" class="intro-welcome-card" hidden>
+            <p class="intro-welcome-salutation">إلى يُنوشتي الغالية،</p>
+            <p class="intro-welcome-text">
+              المكان ده اتعمل مخصوص عشان يجمع بدايتنا، رسايلنا، ضحكتنا، وكل ذكرى بتفكرني قد إيه وجودك نعمة في حياتي.
+            </p>
+            <button type="button" id="enterStoryBtn" class="btn-primary intro-enter-btn">
+              ادخل حكايتنا
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ambient Romantic Atmosphere (Stars, Pink Lights, Gentle Falling Hearts <= 25 total) -->
+    <div id="romanticAtmosphere" class="romantic-atmosphere" aria-hidden="true"></div>
+
+    <!-- Falling Hearts Layer (capped within global 25-element limit) -->
+    <div id="heartsRainContainer" class="hearts-rain-container" aria-hidden="true"></div>
+
+    <!-- Toast Live Region -->
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Persistent Navigation Header -->
+    <header id="siteHeader" class="site-header">
+      <div class="header-inner">
+        <a href="#hero" class="brand-wordmark">أحمد ويُمنى</a>
+
+        <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+          <a href="#hero" class="nav-link is-active" data-section="hero">الرئيسية</a>
+          <a href="#timeline" class="nav-link" data-section="timeline">حكايتنا</a>
+          <a href="#memories" class="nav-link" data-section="memories">الذكريات</a>
+          <a href="#messages" class="nav-link" data-section="messages">الرسائل</a>
+          <a href="#gallery" class="nav-link" data-section="gallery">المعرض</a>
+          <a href="#surprises" class="nav-link" data-section="surprises">المفاجآت</a>
+          <a href="#guestbook" class="nav-link" data-section="guestbook">دفتر الزوار</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#messages" class="btn-primary header-cta">رسالة ليكِ</a>
+          <button
+            type="button"
+            id="navToggleBtn"
+            class="nav-toggle-btn"
+            aria-expanded="false"
+            aria-controls="mobileNavDrawer"
+            aria-label="فتح قائمة التنقل"
+          >
+            <span class="hamburger-lines" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobileNavDrawer" class="mobile-nav-drawer" hidden>
+        <nav class="mobile-nav-links" aria-label="قائمة الجوال">
+          <a href="#hero" class="mobile-nav-link" data-section="hero">الرئيسية</a>
+          <a href="#timeline" class="mobile-nav-link" data-section="timeline">حكايتنا</a>
+          <a href="#memories" class="mobile-nav-link" data-section="memories">الذكريات</a>
+          <a href="#messages" class="mobile-nav-link" data-section="messages">الرسائل</a>
+          <a href="#gallery" class="mobile-nav-link" data-section="gallery">المعرض</a>
+          <a href="#surprises" class="mobile-nav-link" data-section="surprises">المفاجآت</a>
+          <a href="#guestbook" class="mobile-nav-link" data-section="guestbook">دفتر الزوار</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <!-- Hero & Live Story Counter -->
+      <section id="hero" class="section hero-section" aria-labelledby="heroTitle">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-editorial">
+              <p class="hero-meta-line">
+                <span>حموكشتي × يُنوشتي</span>
+                <span aria-hidden="true">·</span>
+                <span>بداية الحكاية: <span id="heroStartDateLabel">11 نوفمبر 2026</span></span>
+              </p>
+              <h1 id="heroTitle" class="hero-title">حكاية أحمد ويُمنى</h1>
+              <p class="hero-lead">
+                من يوم ما بدأت حكايتنا، وكل ثانية بتضيفلها معنى جديد. هنا ألبومنا، رسايلنا، ومكان صغير بيحكي عن كل حاجة حلوة بتجمعنا.
+              </p>
+              <div class="hero-primary-actions">
+                <a href="#messages" class="btn-primary">اقرئي رسالة جديدة</a>
+                <a href="#secretLetterSection" class="btn-secondary">افتحي الرسالة السرية</a>
+              </div>
+            </div>
+
+            <!-- Live Story Counter Card -->
+            <div class="hero-counter-panel surface-card" id="storyCounterPanel">
+              <div class="counter-header">
+                <h2 class="counter-heading">عداد حكايتنا</h2>
+                <p id="counterModeLabel" class="counter-mode-label">منذ بداية الحكاية</p>
+              </div>
+
+              <div class="counter-grid" dir="ltr" aria-live="off">
+                <div class="counter-cell">
+                  <span id="counterDays" class="counter-value">00</span>
+                  <span class="counter-unit">Days</span>
+                </div>
+                <div class="counter-cell">
+                  <span id="counterHours" class="counter-value">00</span>
+                  <span class="counter-unit">Hours</span>
+                </div>
+                <div class="counter-cell">
+                  <span id="counterMinutes" class="counter-value">00</span>
+                  <span class="counter-unit">Minutes</span>
+                </div>
+                <div class="counter-cell">
+                  <span id="counterSeconds" class="counter-value">00</span>
+                  <span class="counter-unit">Seconds</span>
+                </div>
+              </div>
+
+              <p class="counter-caption">
+                من يوم ما بدأت حكايتنا، وكل ثانية بتضيفلها معنى جديد
+              </p>
+
+              <div class="counter-footer-meta">
+                <span>البداية: <strong id="counterFormattedDate">11 نوفمبر 2026</strong></span>
+                <span aria-hidden="true">·</span>
+                <span>الساعة الآن: <span id="digitalClock" class="digital-clock" dir="ltr">--:--:--</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Experience Toolbar -->
+          <div class="experience-toolbar" role="region" aria-label="أدوات التفاعل السريعة">
+            <button type="button" id="likeHeartBtn" class="tool-btn tool-btn-heart" aria-label="إرسال قلب وإعجاب">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path
+                  d="M12 21s-7-4.6-9.3-8.6C1 9.5 2.4 5.5 6.2 4.6c2.2-.5 4.4.4 5.8 2.1 1.4-1.7 3.6-2.6 5.8-2.1 3.8.9 5.2 4.9 3.5 7.8C19 16.4 12 21 12 21z"
+                  fill="currentColor"
+                />
+              </svg>
+              <span>قلب</span>
+              <span id="likeCount" class="tabular-nums" dir="ltr">0</span>
+            </button>
+
+            <button type="button" id="rainHeartsBtn" class="tool-btn">
+              <span>قلوب</span>
+            </button>
+
+            <button type="button" id="randomMemoryBtn" class="tool-btn">
+              <span>ذكرى عشوائية</span>
+            </button>
+
+            <button type="button" id="musicToggleBtn" class="tool-btn" aria-pressed="false">
+              <span id="musicToggleLabel">تشغيل الموسيقى</span>
+            </button>
+
+            <button type="button" id="themeToggleBtn" class="tool-btn" aria-pressed="false">
+              <span id="themeToggleLabel">الوضع الفاتح</span>
+            </button>
+
+            <button type="button" id="shareSiteBtn" class="tool-btn">
+              <span>مشاركة الحكاية</span>
+            </button>
+
+            <button type="button" id="replayIntroBtn" class="tool-btn">
+              <span>شاهد البداية من جديد</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Timeline Section -->
+      <section id="timeline" class="section" aria-labelledby="timelineHeading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">01 · خط الزمن</p>
+            <h2 id="timelineHeading" class="section-title">قصة أحمد ويُمنى</h2>
+            <p class="section-subtitle">
+              كل محطة في طريقنا كانت خطوة أقرب، وكل ذكرى فضلت محفورة في القلب.
+            </p>
+          </div>
+
+          <ol id="timelineList" class="timeline-list"></ol>
+        </div>
+      </section>
+
+      <!-- Messages Section (Top Priority) -->
+      <section id="messages" class="section section-tinted" aria-labelledby="messagesHeading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">02 · دفتر المشاعر</p>
+            <h2 id="messagesHeading" class="section-title">رسائل من القلب</h2>
+            <p class="section-subtitle">
+              أكثر من ستين رسالة مكتوبة بحب ولهفة، اختاري التصنيف أو افتحي رسالة عشوائية وقت ما تحبي.
+            </p>
+          </div>
+
+          <div
+            id="messageCategoryTabs"
+            class="filter-bar"
+            role="tablist"
+            aria-label="تصنيفات الرسائل"
+          ></div>
+
+          <article class="letter-paper surface-card" id="letterPaperCard">
+            <div class="letter-paper-header">
+              <span id="msgCategoryLabel" class="letter-meta-text">رسائل من أحمد ليُمنى</span>
+              <span id="msgIndexLabel" class="letter-meta-text tabular-nums" dir="ltr">1 / 65</span>
+            </div>
+
+            <div class="letter-paper-body">
+              <blockquote id="messageDisplayText" class="letter-prose" aria-live="polite"></blockquote>
+            </div>
+
+            <div class="letter-paper-actions">
+              <button type="button" id="newMessageBtn" class="btn-primary">رسالة جديدة</button>
+              <button type="button" id="skipMsgTypingBtn" class="btn-secondary">تخطي الكتابة</button>
+              <button type="button" id="copyMessageBtn" class="btn-secondary">نسخ الرسالة</button>
+              <button
+                type="button"
+                id="toggleFavoriteBtn"
+                class="btn-secondary"
+                aria-pressed="false"
+              >
+                إضافة للمفضلة
+              </button>
+            </div>
+          </article>
+
+          <!-- Favorites Panel -->
+          <div id="favoritesSection" class="favorites-panel">
+            <div class="favorites-header">
+              <h3 class="favorites-title">الرسائل المفضلة (<span id="favoritesCount" class="tabular-nums" dir="ltr">0</span>)</h3>
+              <p class="favorites-note">محفوظة على جهازك للرجوع ليها في أي وقت</p>
+            </div>
+            <div id="favoritesList" class="favorites-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Polaroid Gallery Section -->
+      <section id="gallery" class="section" aria-labelledby="galleryHeading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">03 · ألبوم الصور</p>
+            <h2 id="galleryHeading" class="section-title">معرض الذكريات</h2>
+            <p class="section-subtitle">
+              لقطات بولارويد جاهزة لذكرياتنا، تقدروا تضيفوا صوركم المحلية عليها في أي وقت.
+            </p>
+          </div>
+
+          <div id="galleryFilters" class="filter-bar" role="group" aria-label="تصنيفات المعرض"></div>
+
+          <div id="galleryGrid" class="polaroid-grid"></div>
+        </div>
+      </section>
+
+      <!-- Surprises Section -->
+      <section id="surprises" class="section section-tinted" aria-labelledby="surprisesHeading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">04 · صندوق الهدايا</p>
+            <h2 id="surprisesHeading" class="section-title">افتحي واكتشفي</h2>
+            <p class="section-subtitle">
+              ثماني بطاقات مقفولة، كل بطاقة جواها مفاجأة مختلفة مستنياكِ تفتحيها.
+            </p>
+          </div>
+
+          <div id="surprisesGrid" class="surprises-grid"></div>
+        </div>
+      </section>
+
+      <!-- Interactive Memories: Quiz, Occasions Countdown, Secret Letter -->
+      <section id="memories" class="section" aria-labelledby="memoriesHeading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">05 · ذكريات ومناسبات</p>
+            <h2 id="memoriesHeading" class="section-title">اختبار الذكريات والرسالة السرية</h2>
+            <p class="section-subtitle">
+              اختبري ذاكرتك عن تفاصيل حكايتنا، تابعي المناسبات الجاية، وافتحي الظرف السري.
+            </p>
+          </div>
+
+          <div class="memories-layout">
+            <!-- Quiz Game -->
+            <div id="quizCard" class="surface-card quiz-card">
+              <div class="card-top-row">
+                <h3 class="card-title">فاكرة ولا لأ؟</h3>
+                <span id="quizProgressText" class="muted-meta tabular-nums" dir="ltr">1 / 5</span>
+              </div>
+
+              <div id="quizBody">
+                <p id="quizQuestionText" class="quiz-question"></p>
+                <div id="quizOptions" class="quiz-options"></div>
+                <p id="quizFeedback" class="quiz-feedback" aria-live="polite" hidden></p>
+                <div class="quiz-controls">
+                  <button type="button" id="quizNextBtn" class="btn-primary" hidden>
+                    السؤال التالي
+                  </button>
+                </div>
+              </div>
+
+              <div id="quizResult" class="quiz-result" hidden>
+                <p id="quizScoreText" class="quiz-score"></p>
+                <p id="quizSummaryText" class="quiz-summary"></p>
+                <button type="button" id="quizRestartBtn" class="btn-primary">إعادة اللعب</button>
+              </div>
+            </div>
+
+            <!-- Occasions Countdown -->
+            <div id="occasionsSection" class="surface-card occasions-card">
+              <div class="card-top-row">
+                <h3 class="card-title">عداد المناسبات</h3>
+                <span class="muted-meta">تحديث تلقائي</span>
+              </div>
+
+              <div id="anniversaryCountdown" class="anniversary-box">
+                <div class="anniversary-info">
+                  <p class="anniversary-label">الذكرى السنوية القادمة</p>
+                  <p id="anniversaryTargetDate" class="anniversary-date">11 نوفمبر</p>
+                </div>
+                <div class="anniversary-numbers" dir="ltr">
+                  <div class="mini-counter">
+                    <span id="annivDays" class="tabular-nums">0</span>
+                    <small>Days</small>
+                  </div>
+                  <div class="mini-counter">
+                    <span id="annivHours" class="tabular-nums">00</span>
+                    <small>Hours</small>
+                  </div>
+                  <div class="mini-counter">
+                    <span id="annivMinutes" class="tabular-nums">00</span>
+                    <small>Min</small>
+                  </div>
+                </div>
+              </div>
+
+              <form id="occasionForm" class="occasion-form" novalidate>
+                <div class="form-row">
+                  <label class="field-label" for="occasionNameInput">اسم المناسبة</label>
+                  <input
+                    id="occasionNameInput"
+                    type="text"
+                    maxlength="50"
+                    placeholder="مثال: عيد ميلاد يُنوشتي"
+                    required
+                  />
+                </div>
+                <div class="form-row-split">
+                  <div class="form-row">
+                    <label class="field-label" for="occasionDateInput">التاريخ</label>
+                    <input id="occasionDateInput" type="date" required />
+                  </div>
+                  <div class="form-row form-checkbox-row">
+                    <label class="checkbox-label" for="occasionRecurringInput">
+                      <input id="occasionRecurringInput" type="checkbox" checked />
+                      <span>تتكرر سنويًا</span>
+                    </label>
+                  </div>
+                </div>
+                <button type="submit" class="btn-secondary">إضافة مناسبة</button>
+              </form>
+
+              <div id="customOccasionsList" class="occasions-list"></div>
+            </div>
+          </div>
+
+          <!-- Secret Letter -->
+          <div id="secretLetterSection" class="secret-letter-wrapper surface-card">
+            <div class="secret-letter-intro">
+              <p class="section-kicker">ظرف مقفول بختم القلب</p>
+              <h3 class="card-title">الرسالة السرية</h3>
+              <p class="section-subtitle">
+                رسالة مخصوصة من حموكشتي ليُنوشتي، اضغطي على الظرف عشان يتفتح ويظهر الكلام سطر بسطر.
+              </p>
+            </div>
+
+            <div class="secret-envelope-stage">
+              <div id="secretEnvelope" class="secret-envelope" data-open="false">
+                <div class="secret-envelope-flap" aria-hidden="true"></div>
+                <div class="secret-envelope-pocket" aria-hidden="true"></div>
+                <button
+                  type="button"
+                  id="openSecretLetterBtn"
+                  class="secret-seal-btn"
+                  aria-expanded="false"
+                  aria-controls="secretLetterParchment"
+                >
+                  افتحي الرسالة السرية
+                </button>
+              </div>
+
+              <div id="secretLetterParchment" class="secret-parchment" hidden>
+                <p class="secret-salutation">يُنوشتي الغالية،</p>
+                <div id="secretLetterText" class="secret-prose" aria-live="polite"></div>
+                <p class="secret-signature">بكل حب، أحمد (حموكشتي)</p>
+                <div class="secret-actions">
+                  <button type="button" id="skipSecretTypingBtn" class="btn-secondary">
+                    تخطي الكتابة
+                  </button>
+                  <button type="button" id="closeSecretLetterBtn" class="btn-secondary">
+                    إغلاق الخطاب
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Wishes Section -->
+      <section id="wishes" class="section section-tinted" aria-labelledby="wishesHeading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">06 · أحلامنا الجاية</p>
+            <h2 id="wishesHeading" class="section-title">نفسنا نعيش إيه سوا؟</h2>
+            <p class="section-subtitle">
+              قائمة بالأمنيات والحاجات البسيطة والكبيرة اللي نفسنا نحققها مع بعض.
+            </p>
+          </div>
+
+          <form id="wishForm" class="wish-form" novalidate>
+            <label class="sr-only" for="wishInput">أضيفي أمنية جديدة</label>
+            <input
+              id="wishInput"
+              type="text"
+              maxlength="90"
+              placeholder="اكتبي أمنية جديدة نفسنا نعيشها سوا…"
+              required
+            />
+            <button type="submit" class="btn-primary">إضافة أمنية</button>
+          </form>
+
+          <div id="wishesGrid" class="wishes-grid"></div>
+        </div>
+      </section>
+
+      <!-- 3 Selected Creative Additions -->
+      <section id="creativeExtras" class="section" aria-labelledby="creativeHeading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">07 · لمسات خاصة</p>
+            <h2 id="creativeHeading" class="section-title">تفاصيل صغيرة بتحكي عننا</h2>
+            <p class="section-subtitle">
+              بطاقات لو كنت جنبك، عشر حاجات بنحبها في بعض، وعجلة حظ تختارلك رسالة على ذوق اللحظة.
+            </p>
+          </div>
+
+          <!-- Creative 1: If I Were Beside You Now -->
+          <div class="creative-block">
+            <h3 class="subsection-title">لو كنت جنبك دلوقتي</h3>
+            <div id="besideYouGrid" class="beside-grid"></div>
+          </div>
+
+          <!-- Creative 2: 10 Things We Love About Each Other -->
+          <div class="creative-block">
+            <h3 class="subsection-title">10 حاجات بنحبها في بعض</h3>
+            <ol id="tenThingsList" class="ten-things-grid"></ol>
+          </div>
+
+          <!-- Creative 3: Message Fortune Wheel -->
+          <div class="creative-block wheel-block surface-card">
+            <div class="wheel-layout">
+              <div class="wheel-visual-col">
+                <div class="wheel-pointer" aria-hidden="true">▼</div>
+                <div id="fortuneWheel" class="fortune-wheel" aria-hidden="true">
+                  <svg viewBox="0 0 240 240" width="240" height="240" class="wheel-svg">
+                    <g id="wheelSlices"></g>
+                    <circle cx="120" cy="120" r="24" class="wheel-hub" />
+                    <path
+                      d="M120 128s-8-5.3-10.6-9.8c-1.9-3.3-.3-7.8 4-8.8 2.5-.6 5 .4 6.6 2.4 1.6-2 4.1-3 6.6-2.4 4.3 1 5.9 5.5 4 8.8-2.6 4.5-10.6 9.8-10.6 9.8z"
+                      class="wheel-hub-heart"
+                    />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="wheel-content-col">
+                <h3 class="subsection-title">عجلة حظ الرسائل</h3>
+                <p class="wheel-desc">
+                  اضغطي على الزر وخلي العجلة تختار لك نوع رسالة من قلب أحمد دلوقتي.
+                </p>
+                <button type="button" id="spinWheelBtn" class="btn-primary">لفّي العجلة</button>
+                <div id="wheelResultBox" class="wheel-result-box" aria-live="polite">
+                  <p id="wheelResultCategory" class="wheel-result-cat">مستنياكِ تلفيها</p>
+                  <p id="wheelResultText" class="wheel-result-msg">
+                    كل لفة هتطلعلك رسالة دافية مختلفة من حكايتنا.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Guestbook Section -->
+      <section id="guestbook" class="section section-tinted" aria-labelledby="guestbookHeading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">08 · كلمات التهنئة</p>
+            <h2 id="guestbookHeading" class="section-title">دفتر الزوار</h2>
+            <p class="section-subtitle">
+              سيبوا كلمة حلوة أو دعوة جميلة لحكاية أحمد ويُمنى.
+            </p>
+          </div>
+
+          <p class="guestbook-local-notice" role="note">
+            التهاني محفوظة على جهازك فقط، ومش بتظهر لباقي الزوار على أجهزة تانية
+          </p>
+
+          <div class="guestbook-layout">
+            <form id="guestbookForm" class="surface-card guestbook-form" novalidate>
+              <div class="form-row">
+                <label class="field-label" for="guestNameInput">الاسم</label>
+                <input
+                  id="guestNameInput"
+                  type="text"
+                  maxlength="40"
+                  placeholder="اكتب اسمك هنا"
+                  required
+                />
+              </div>
+              <div class="form-row">
+                <label class="field-label" for="guestMessageInput">رسالة التهنئة</label>
+                <textarea
+                  id="guestMessageInput"
+                  rows="4"
+                  maxlength="280"
+                  placeholder="اكتب كلمة لطيفة لأحمد ويُمنى…"
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" id="guestSubmitBtn" class="btn-primary">إضافة تهنئة</button>
+            </form>
+
+            <div id="guestbookEntries" class="guestbook-entries" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <p class="footer-title">حكاية أحمد ويُمنى — حموكشتي × يُنوشتي</p>
+          <p class="footer-meta">
+            صُنع بكل حب · <span id="footerCreationDate">13 ديسمبر 2026</span> · الإصدار <span dir="ltr" id="footerVersion">3.0.0</span>
+          </p>
+        </div>
+        <button type="button" id="footerTopBtn" class="btn-secondary">العودة للأعلى</button>
+      </div>
+    </footer>
+
+    <!-- Floating Back to Top Button -->
+    <button
+      type="button"
+      id="backToTopBtn"
+      class="back-to-top-btn"
+      aria-label="العودة إلى أعلى الصفحة"
+      hidden
+    >
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path
+          d="M12 5l-7 7m7-7l7 7m-7-7v14"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+
+    <!-- Lightbox Modal for Gallery -->
+    <div
+      id="lightboxModal"
+      class="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightboxCaption"
+      hidden
+    >
+      <div class="modal-dialog lightbox-dialog">
+        <button
+          type="button"
+          id="lightboxClose"
+          class="modal-close-btn"
+          aria-label="إغلاق المعرض"
+        >
+          ✕
+        </button>
+        <div class="lightbox-media-wrap">
+          <button
+            type="button"
+            id="lightboxPrev"
+            class="lightbox-arrow lightbox-prev"
+            aria-label="الصورة السابقة"
+          >
+            ‹
+          </button>
+          <div id="lightboxVisual" class="lightbox-visual"></div>
+          <button
+            type="button"
+            id="lightboxNext"
+            class="lightbox-arrow lightbox-next"
+            aria-label="الصورة التالية"
+          >
+            ›
+          </button>
+        </div>
+        <div class="lightbox-footer">
+          <p id="lightboxCaption" class="lightbox-caption"></p>
+          <p id="lightboxMeta" class="lightbox-meta"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Surprise & Random Memory Modal -->
+    <div
+      id="surpriseModal"
+      class="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="surpriseModalTitle"
+      hidden
+    >
+      <div class="modal-dialog surprise-dialog">
+        <button
+          type="button"
+          id="surpriseModalClose"
+          class="modal-close-btn"
+          aria-label="إغلاق النافذة"
+        >
+          ✕
+        </button>
+        <p id="surpriseModalKicker" class="section-kicker"></p>
+        <h3 id="surpriseModalTitle" class="surprise-modal-title"></h3>
+        <p id="surpriseModalBody" class="surprise-modal-body"></p>
+      </div>
+    </div>
+
+    <!-- Floating Romantic Piano Player (Web Audio API) -->
+    <aside
+      id="floatingMusicPlayer"
+      class="floating-music-player"
+      aria-label="مشغل موسيقى البيانو الرومانسية"
+    >
+      <span id="floatingMusicIcon" class="floating-music-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18">
+          <path
+            d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </span>
+      <button
+        type="button"
+        id="floatingPlayBtn"
+        class="floating-player-btn"
+        aria-pressed="false"
+        aria-label="تشغيل موسيقى البيانو"
+      >
+        تشغيل
+      </button>
+      <button
+        type="button"
+        id="floatingMuteBtn"
+        class="floating-player-btn floating-mute-btn"
+        aria-pressed="false"
+        aria-label="كتم الصوت"
+      >
+        كتم
+      </button>
+      <label class="sr-only" for="floatingVolumeRange">مستوى الصوت</label>
+      <input
+        id="floatingVolumeRange"
+        class="floating-volume-range"
+        type="range"
+        min="0"
+        max="100"
+        value="65"
+        aria-label="مستوى الصوت"
+      />
+    </aside>
+  </body>
+</html>
